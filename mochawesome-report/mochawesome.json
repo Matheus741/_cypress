@@ -1,0 +1,138 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-01-27T19:54:28.553Z",
+    "end": "2026-01-27T19:54:40.359Z",
+    "duration": 11806,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "cf013a66-b001-4969-888c-46052b420d58",
+      "title": "",
+      "fullFile": "cypress\\e2e\\agenda.cy.js",
+      "file": "cypress\\e2e\\agenda.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9d8ce29c-42c1-46ee-91f6-9e93f405b605",
+          "title": "Testes E2E - Agenda de Contatos",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve incluir um novo contato",
+              "fullTitle": "Testes E2E - Agenda de Contatos Deve incluir um novo contato",
+              "timedOut": null,
+              "duration": 2296,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Contato Teste').should('exist');\ncy.contains('teste@email.com').should('exist');",
+              "err": {},
+              "uuid": "89e9e380-9a9d-4859-8d11-9c8fb1bfd456",
+              "parentUUID": "9d8ce29c-42c1-46ee-91f6-9e93f405b605",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve alterar um contato existente",
+              "fullTitle": "Testes E2E - Agenda de Contatos Deve alterar um contato existente",
+              "timedOut": null,
+              "duration": 3570,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Editar').first().click();\ncy.get('input[placeholder=\"Nome\"]').clear().type('Contato Alterado');\ncy.get('input[placeholder=\"E-mail\"]').clear().type('alterado@email.com');\ncy.get('input[placeholder=\"Telefone\"]').clear().type('11888888888');\ncy.contains('Salvar').click();\ncy.contains('Contato Alterado').should('exist');",
+              "err": {},
+              "uuid": "d48858d1-57e0-4272-8a44-0eb88c75a618",
+              "parentUUID": "9d8ce29c-42c1-46ee-91f6-9e93f405b605",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve remover um contato",
+              "fullTitle": "Testes E2E - Agenda de Contatos Deve remover um contato",
+              "timedOut": null,
+              "duration": 2233,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.contato').its('length').as('qtdAntes');\ncy.get('.contato').last().find('button').contains(/deletar/i).click();\ncy.get('@qtdAntes').then(qtdAntes => {\n  cy.get('.contato').should('have.length', qtdAntes - 1);\n});",
+              "err": {},
+              "uuid": "8d9be805-7286-4b32-9572-7923ef7ac041",
+              "parentUUID": "9d8ce29c-42c1-46ee-91f6-9e93f405b605",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "89e9e380-9a9d-4859-8d11-9c8fb1bfd456",
+            "d48858d1-57e0-4272-8a44-0eb88c75a618",
+            "8d9be805-7286-4b32-9572-7923ef7ac041"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 8099,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
